@@ -8,7 +8,10 @@ human labels, and a paired comparison of two models.
 Everything runs on synthetic data in an in-memory database. A full run of 32 cases × 3 runs costs
 about USD 0.01 on the default models.
 
-Sample report: [`docs/sample-report.html`](docs/sample-report.html) (open it in a browser).
+![Pass rate per category for two models, with 95% ranges](docs/report-screenshot.png)
+
+Sample report: [open it rendered](https://mikaelade00.github.io/Portofolio/assets/agent-eval/sample-report.html),
+or [`docs/sample-report.html`](docs/sample-report.html) in this repo.
 
 ## What it found
 
@@ -124,7 +127,7 @@ Python 3.12, an [OpenRouter](https://openrouter.ai) key.
 ```
 pip install -r requirements.txt
 copy .env.example .env                  # then put your key in .env
-python -m unittest discover -s tests -t .        # 40+ offline tests, no key needed
+python -m unittest discover -s tests -t .        # 45 offline tests, no key needed
 python -m evals.run --runs 3                     # results/<time>-<model>/
 python -m evals.judge results/<folder>           # LLM judge
 python -m evals.label results/<folder>           # your own labels (blind)
